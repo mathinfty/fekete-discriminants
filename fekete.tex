@@ -1,0 +1,1467 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{xcolor}
+\definecolor{blueink}{RGB}{17,73,110}
+\usepackage[colorlinks=true,allcolors=blueink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\T}{\mathbb T}
+\newcommand{\D}{\mathbb D}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{I^{\mathrm F}}
+\newcommand{\diff}{\mathop{}\!d}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\Ima}{Im}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\coef}[2]{[#1]\,#2}
+\allowdisplaybreaks[2]
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\av}[1]{\mathop{\mathrm{avg}}_{#1}}
+\newcommand{\Wp}{Weil--Petersson}
+\newcommand{\ellg}{\rho}
+\hypersetup{pdftitle={Fekete discriminants on Weil-Petersson quasicircles}}
+\title{\bfseries Fekete discriminants on Weil--Petersson quasicircles\\[2pt]
+\large A counterexample to the Johansson--Viklund conjecture and sharp growth bounds}
+\author{}
+\date{December 2026}
+\begin{document}
+\maketitle
+\vspace{-2.0em}
+\begin{abstract}
+We disprove Conjecture 1.12 of Johansson and Viklund on the maximal squared Vandermonde. A single Fourier
+coefficient of the discriminant of a rotating regular polygon gives
+counterexamples arbitrarily close to the circle, with boundary of class
+$C^{1,\alpha}$ for every $\alpha<1$ simultaneously. For the entire Weil--Petersson class we prove that the normalized
+log discriminants, divided by the square root of the number of points,
+have square-summable dyadic maxima. Every nonnegative square-summable
+profile occurs as a lower bound up to a constant, even with a
+$C^{1,1/2}$ boundary. We prove the predicted limit for
+$C^{1,1}$ curves, and construct a Weil--Petersson quasicircle with bounded
+normalized log discriminants and no limit. At the critical $L^p$ approximation rate $O(N^{-2})$ for the exterior
+map, $p>1$, we characterize convergence by decay of individual
+Laurent coefficients and obtain corresponding exterior asymptotics
+for the Fekete polynomials. A separate example shows that this criterion fails
+at $p=1$. The proof uses a common angular displacement of the points
+and a variational formula for subsequential limits.
+\end{abstract}
+
+\section{A coefficient obstruction}
+For a Jordan curve $\Gamma$ of logarithmic capacity one, write
+\[
+ Z_n(\Gamma)=\max_{z_1,\ldots,z_n\in\Gamma}
+             \prod_{i<j}|z_i-z_j|^2,\qquad
+ M_n(\Gamma)=\log\frac{Z_n(\Gamma)}{n^n},\qquad n\ge2 .
+\]
+The squared Vandermonde convention agrees with $Z_n(\T)=n^n$, by
+Hadamard's inequality with equality at the roots of unity. In particular $M_n=0$ for the circle. We use the
+product in \cite[\S1]{JV} and its normalization in (1.13) and (1.29).
+With their pair sum over $i<j$, the exponential giving this product
+would read $\exp(-2I_n)$.
+
+Let $g(z)=z+b_0+\sum_{m\ge1}b_m z^{-m}$ map
+$\D^*=\{z:|z|>1\}$ conformally onto the unbounded complementary domain
+of $\Gamma$. We also write $M_n(g)=M_n(\Gamma)$. Normalize all logarithms
+at infinity and put
+\begin{equation}\label{gr}
+ \log\frac{g(z)-g(w)}{z-w}=-\sum_{p,q\ge1}a_{pq}z^{-p}w^{-q},
+ \qquad
+ \log g'(z)=-\sum_{m\ge1}d_m z^{-m}.
+\end{equation}
+Here the quotient at $z=w$ denotes $g'(z)$. In particular
+$d_m=\sum_{p+q=m}a_{pq}$, as in \cite[(1.4)]{Pom1}. We use the exterior Dirichlet criterion
+from \cite[Lemmas 2.3 and 2.5]{JV}. For Jordan curves, membership in
+the Weil--Petersson class is equivalent to
+$\sum_{m\ge1}m|d_m|^2<\infty$, and also to finiteness of the
+Fekete--Pommerenke energy $\F(\Gamma)$ defined in \cite[(1.12)]{JV}.
+
+The question in \cite[Conjecture~1.12]{JV} is whether
+$\limsup 8M_n(\Gamma)<\infty$ is equivalent to Weil--Petersson
+regularity and then $8M_n(\Gamma)\to\F(\Gamma)$. The necessity follows
+from \cite[Satz~2]{Pom1}. Pommerenke established boundedness in a
+smooth setting with H\"older curvature \cite{Pom0}, and the predicted
+limit for analytic curves \cite{Pom1,Pom2}. The converse fails even
+when the unit tangent has every H\"older exponent strictly below one.
+
+\begin{theorem}\label{obstruction}
+Every unit-capacity Jordan curve satisfies
+\begin{equation}\label{basic}
+                    M_n(\Gamma)\ \ge\ \frac n2 |d_n|.
+\end{equation}
+There exists a Weil--Petersson quasicircle $\Gamma$ belonging to every
+class $C^{1,\alpha}$, $0<\alpha<1$, with
+\[
+ \limsup_{n\to\infty} M_n(\Gamma)=+\infty .
+\]
+\end{theorem}
+
+\begin{proof}
+We start with the regular-polygon product in Pommerenke's
+proof of the lower bound $Z_n\ge n^n$ \cite[Satz~4, p.~206]{Pom64}
+and extract a nonconstant coefficient of its logarithm.
+Write $\xi_j=e^{2\pi i j/n}$, $0\le j<n$. On $|t|<1$ consider
+\[
+ H_n(t)=\sum_{i\ne j}
+       \log\left(t\,\frac{g(\xi_i/t)-g(\xi_j/t)}{\xi_i-\xi_j}\right).
+\]
+Each factor is holomorphic and nonvanishing, with value one at zero.
+The boundary homeomorphism theorem gives continuity and nonvanishing
+on the closed disc. The logarithms with value zero at the origin
+extend continuously there. On $|t|=1$, the real part of $H_n$ is the
+logarithm of a squared Vandermonde divided by $n^n$, hence at most
+$M_n(\Gamma)$. Its mean is zero. If $p,q\ge1$ and $p+q=n$, then
+\[
+ \sum_{i\ne j}\xi_i^{-p}\xi_j^{-q}
+ =\Big(\sum_i\xi_i^{-p}\Big)\Big(\sum_j\xi_j^{-q}\Big)
+    -\sum_i\xi_i^{-n}=-n .
+\]
+Thus $\coef{t^n}{H_n}=n d_n$ by \eqref{gr}. The frequency $n$ coefficient
+of the nonnegative function $M_n(\Gamma)-\Rea H_n(e^{i\theta})$ is
+$-n d_n/2$. Its modulus is bounded by the mean, giving \eqref{basic}.
+This calculation uses the power series only in the open disc.
+
+For the example take $N_j=2^j$ and $c_j=\varepsilon j/2^j$ for
+$j\ge1$, with $s=\sum c_j<1/2$, and set
+\begin{equation}\label{model}
+ g(z)=z+\sum_{j\ge1}\frac{c_j}{N_j-1}\,z^{1-N_j},
+ \qquad g'(z)=1-P(z),\qquad P(z)=\sum_j c_j z^{-N_j}.
+\end{equation}
+For $|z|,|w|\ge1$ and $m\ge1$ we have
+$|z^{-m}-w^{-m}|\le m|z-w|$. Consequently $g-\mathrm{id}$ has
+Lipschitz constant at most $s$ on the closed exterior. This proves
+univalence and a regular Jordan boundary. The normalization at
+infinity gives capacity one. For each fixed $\alpha<1$ with $\alpha>0$,
+$\sum c_jN_j^\alpha<\infty$ gives the asserted H\"older regularity.
+Moreover,
+\[
+ \frac1\pi\int_{\D^*}|(\log g')'|^2\,\diff A
+ \le (1-s)^{-2}\sum_j N_j c_j^2 <\infty .
+\]
+All coefficients of $-\log(1-P)=\sum_{r\ge1}P^r/r$ are nonnegative.
+In particular $d_{N_j}\ge c_j$ and
+$M_{N_j}\ge\varepsilon j/2$. This disproves the implication from
+Weil--Petersson regularity to bounded upper limit in
+\cite[Conjecture 1.12, (1.29)]{JV}.
+\end{proof}
+
+The proof of Theorem~\ref{obstruction} is independent of the estimates
+below. In particular a breakdown of convergence already occurs for an
+unbounded subsequence. We will see that even a finite upper limit need
+not imply convergence.
+\section{Growth and regularity}
+For $q\ge1$ define
+\[
+       B_q(\Gamma)=2^{-q/2}\max_{2^q\le n<2^{q+1}}M_n(\Gamma).
+\]
+
+\begin{theorem}\label{wpbound}
+For every Weil--Petersson quasicircle of capacity one,
+\begin{equation}\label{dyadic}
+           \sum_{q\ge1} B_q(\Gamma)^2<\infty .
+\end{equation}
+In particular $M_n=o(\sqrt n)$. Conversely, given any nonnegative
+$a\in\ell^2(\N)$, there is such a curve of class $C^{1,1/2}$ and
+a number $c>0$ for which $2^{-q/2}M_{2^q}(\Gamma)\ge c a_q$ for all $q$.
+\end{theorem}
+The upper bound assumes neither a differentiable parametrization nor
+upper or lower bounds on the speed of the exterior map. It controls
+a maximum over all counts in each block. The converse asserts sharpness
+of the sequence space for upper bounds, with no interpolation claim
+about exact values.
+
+For a function on the circle use normalized angular measure and write
+$\|\cdot\|_p$ for its $L^p$ norm. The best $L^1$ approximation of a
+periodic function $G$ by trigonometric polynomials of degree at most $N$
+is denoted by $E_N(G)_1$.
+
+\begin{theorem}\label{regularity}
+Let $\Gamma$ be a regular $C^{1,\alpha}$ Jordan curve of capacity one,
+where $0<\alpha<1$, and put $G(t)=g(e^{it})$.
+\begin{enumerate}
+\item $M_n(\Gamma)=O(n^{1-\alpha})$.
+\item If $E_N(G)_1=O(N^{-2})$, then $\sup_n M_n(\Gamma)<\infty$.
+If $E_N(G)_1=o(N^{-2})$, then
+\begin{equation}\label{limit}
+                 \lim_{n\to\infty}M_n(\Gamma)=\F(\Gamma)/8 .
+\end{equation}
+In particular \eqref{limit} holds when $G\in W^{2,1}$, and for every
+regular $C^{1,1}$ Jordan curve.
+\item For each $\alpha>1/2$ in this range the bound in part 1 is
+attained up to a constant along a subsequence of a Weil--Petersson
+example. Given any positive sequence $r_n=o(\sqrt n)$, there is a
+$C^{1,1/2}$ Weil--Petersson example with
+$\limsup M_n/r_n=+\infty$.
+\item There exists a Weil--Petersson curve with
+$E_N(G)_1=O(N^{-2})$ and
+\[
+     \F(\Gamma)/8=\liminf M_n(\Gamma)<\limsup M_n(\Gamma)<\infty .
+\]
+It is of class $C^{1,\alpha}$ for every $0<\alpha<1$ and even satisfies
+$\inf_{\deg P\le N}\|G-P\|_\infty=O(N^{-2})$.
+\end{enumerate}
+\end{theorem}
+
+We first record a lower bound, then derive a finite-dimensional
+quadratic estimate for the upper bound.
+
+In Section~\ref{sec:critical} we obtain a coefficient test at the
+critical approximation rate. In the notation of \eqref{gr}, if the
+boundary parametrization is regular and $E_N(G)_p=O(N^{-2})$ for
+some $p>1$, then
+\[
+ M_n\longrightarrow \F(\Gamma)/8
+      \quad\Longleftrightarrow\quad m d_m\to0
+      \quad\Longleftrightarrow\quad m^2 b_m\to0.
+\]
+At $p=1$ the normalized log discriminants can oscillate even when
+both coefficient conditions hold (Section~\ref{sec:packet}).
+
+We use normalized area Dirichlet integrals
+$\mathcal D_U(v)=\pi^{-1}\int_U|\nabla v|^2\,\diff A$.
+The energy $\F$ is the sum of the Dirichlet integrals of
+$\log|(g^{-1})'|$ in the exterior and its harmonic extension
+from the boundary into the interior, as in \cite[(1.12)]{JV}.
+The extended value outside the Weil--Petersson class is $+\infty$.
+
+\subsection{The lower limit}
+Let $B=(\sqrt{pq}\,a_{pq})_{p,q\ge1}$ on $\ell^2(\N;\C)$. For
+$d=(\sqrt m\,d_m)_{m\ge1}$ put
+\[
+ K=\begin{pmatrix}\Rea B&\Ima B\\\Ima B&-\Rea B\end{pmatrix},
+ \qquad D=\binom{\Rea d}{\Ima d}.
+\]
+The Grunsky inequality gives $\|K\|=\|B\|\le1$, with strict inequality
+for a quasicircle. On a Weil--Petersson curve we use
+\cite[Lemma 2.5]{JV} in the form
+\begin{equation}\label{energy}
+                    \F(\Gamma)=2\ip{D}{(I+K)^{-1}D}.
+\end{equation}
+
+\begin{prop}\label{lower}
+For every unit-capacity Jordan curve, in the extended real sense,
+\[
+              \liminf_{n\to\infty}M_n(\Gamma)\ge \F(\Gamma)/8 .
+\]
+\end{prop}
+\begin{proof}
+We recall the radial comparison of Pommerenke \cite[Lemma~5, p.~122]{Pom1}.
+For $r>1$ write $g_r(z)=g(rz)/r$. For any fixed distinct $\xi_j\in\T$,
+the function
+\[
+    t\longmapsto\prod_{i<j}
+         \big(t(g(\xi_i/t)-g(\xi_j/t))\big)^2
+\]
+is holomorphic in $\D$ with a removable singularity at zero and continuous
+on the closure. Apply the maximum modulus principle at $t=1/r$
+and then maximize over the points. This gives $M_n(g_r)\le M_n(g)$.
+The analytic-boundary theorem of Pommerenke in the normalization
+of \cite[Theorem 1.5]{JV} yields
+$\liminf_n M_n(g)\ge\F(g_r(\T))/8$.
+
+For $g_r$ the vector and matrix in \eqref{energy} are $S_rD$ and
+$S_r K S_r$, with $S_r$ acting by $r^{-m}$ on both copies of the
+$m$-th coordinate. When $\Gamma$ is Weil--Petersson, strong convergence
+$S_r\to I$ and the uniform inverse bound $(1-\|K\|)^{-1}$ give
+convergence in \eqref{energy} by the resolvent identity. Otherwise
+$\F(g_r(\T))\ge\|S_rD\|^2\to+\infty$ by the Dirichlet criterion.
+\end{proof}
+\section{Low frequencies}
+\subsection{A circle inequality for power sums}
+For distinct $\xi_1,\ldots,\xi_n\in\T$, put
+\[
+ x_m=\sum_{j=1}^n \xi_j^{-m},\qquad
+ L_n=n\log n-\sum_{i\ne j}\log|\xi_i-\xi_j|.
+\]
+The interpolation below quantifies the usual optimality of a regular
+polygon by retaining low Fourier modes in the auxiliary polynomial.
+This is the linear programming method for energy minimization on the
+circle, as in the general framework of \cite{CK}.
+
+\begin{lem}\label{circle}
+There is an absolute $C_0$ such that for $1\le M\le n-2$,
+\begin{equation}\label{power}
+        L_n\ge\sum_{m=1}^M\left(\frac1m-\frac{C_0}{n}\right)|x_m|^2 .
+\end{equation}
+\end{lem}
+\begin{proof}
+Let $T_n$ be the Chebyshev polynomial and set
+\[
+ A_n(x)=\frac{1-T_n(x)}{1-x},\qquad
+ A_n(\cos\theta)=\sum_{|k|<n}(n-|k|)e^{ik\theta}.
+\]
+Thus $A_n$ is nonnegative on $[-1,1]$ and vanishes at
+$\cos(2\pi j/n)$, $1\le j<n$. For $y=\cosh u>1$, define
+\[
+ Q_y(x)=\frac{1-A_n(x)/A_n(y)}{y-x}.
+\]
+This polynomial of degree at most $n-2$ minorizes $(y-x)^{-1}$
+on $[-1,1]$, with equality at the displayed nodes. Consequently
+\[
+ P(x)=\frac12\int_1^\infty\left(Q_y(x)-\frac1y\right)\diff y
+                  -\frac12\log 2
+\]
+minorizes $-\frac12\log(2-2x)$ for $x<1$ with equality at the same
+nodes. This is a polynomial of degree at most $n-2$. Near $y=1$
+the divided difference is bounded for fixed $n$, and at infinity
+the integrand is $O_n(y^{-2})$.
+
+Using the Fourier series of $\sinh u/(\cosh u-\cos\theta)$,
+write $P(\cos\theta)=p_0+\sum_{m=1}^{n-2} w_m\cos(m\theta)$, where
+\[
+ w_m=\int_0^\infty
+ \left(e^{-mu}-
+  \frac{\sum_{|k|<n}(n-|k|)e^{-|m-k|u}}{A_n(\cosh u)}
+ \right)\diff u.
+\]
+Each integrand is nonnegative, since $e^{-|m-k|u}\le e^{-mu+ku}$
+and $A_n(\cosh u)=\sum_{|k|<n}(n-|k|)e^{ku}$. The numerator in the
+fraction is at most $n^2$ and the denominator is at least
+$c n^2e^{nu/3}$ for an absolute $c>0$, by keeping the terms
+$n/3\le k\le 2n/3$. Hence $w_m\ge1/m-C_0/n$.
+
+Sum the minorant over ordered distinct pairs and subtract its sum on
+a regular $n$-gon, where it is exact. The constant term and the
+diagonal terms cancel. The power sums of the regular polygon vanish
+for $1\le m\le n-2$, yielding $L_n\ge\sum_{m=1}^{n-2}w_m|x_m|^2$.
+Discarding nonnegative terms proves \eqref{power}.
+\end{proof}
+
+\subsection{A common angular displacement}
+Write $G(t)=g(e^{it})$ and $\xi_j=e^{it_j}$. Let $d(t,s)$ be circular distance, in radians.
+Define the excess at a configuration and the sum at one of its nodes by
+\[
+ \mathcal M_n(\mathbf t)=\sum_{i\ne j}\log|G(t_i)-G(t_j)|-n\log n,
+ \qquad R_i=\sum_{j\ne i}\frac1{G(t_i)-G(t_j)}.
+\]
+Fix a real even $\chi\in C_c^\infty((-1,1))$, equal to one on
+$[-1/2,1/2]$. For $M=\lfloor\delta n\rfloor$, with $\delta>0$ fixed
+and small, set
+\[
+ J_M(u)=\frac1{2\pi}\sum_{m\in\mathbb Z}\chi(m/M)e^{imu},\qquad
+ G_M(t)=\int_{-\pi}^{\pi}J_M(u)G(t+u)\,\diff u.
+\]
+In all claims with this choice of $M$ we take $n$ sufficiently large.
+By periodizing the rescaled inverse Fourier transform, for any $A>0$
+\begin{equation}\label{moment}
+ |J_M(u)|\le C_A n(1+n|u|)^{-A}\quad (|u|\le\pi),\qquad
+ \int_{-\pi}^{\pi}u^2 J_M(u)\,\diff u=O_A(n^{-A}).
+\end{equation}
+Indeed the inverse transform is Schwartz and all its positive moments
+are zero by flatness at the origin. The integral of $J_M$ is one.
+
+Put $u_m=x_m/\sqrt m$ for $1\le m\le M$ and zero for $m>M$, and
+$Y=(\Rea u,-\Ima u)^t$. Define $K_{\chi,M},V_{\chi,M}$ from the block
+matrix $K$ and vector $D$ in \eqref{energy} by multiplying the
+$(p,q)$ entries of $B$ by $\chi((p+q)/M)$ and the $m$ entries of $d$
+by $\chi(m/M)$. Then
+\begin{align}
+ \mathcal A_n(\mathbf t)
+  &:=\int_{-\pi}^{\pi}J_M(v)\mathcal M_n(\mathbf t+v\mathbf 1)\,\diff v
+   \notag\\
+  &=-L_n-\ip{Y}{K_{\chi,M}Y}+\ip{V_{\chi,M}}Y .\label{common}
+\end{align}
+Compare the ordered-pair expansion in \cite[(4.12)]{Pom1} for
+analytic curves. Here we apply \eqref{gr} first on a concentric circle of radius
+$r>1$, dividing the map by $r$. A common displacement multiplies the
+$(p,q)$ term by $e^{-i(p+q)v}$. The sum over all ordered pairs has
+factor $x_p x_q$, and the diagonal being removed has factor $x_{p+q}$.
+The integral leaves a finite sum and $r\downarrow1$ is legitimate by
+uniform continuity of the log distances for distinct points under
+a common rotation. This argument needs no diagonal trace of the
+logarithmic kernel on the boundary.
+
+\begin{lem}\label{averaged}
+Suppose that $\Gamma$ is a Weil--Petersson quasicircle or a regular
+$C^{1,\alpha}$ Jordan curve, $0<\alpha<1$. For all sufficiently small
+fixed $\delta>0$ the following upper bounds hold uniformly over
+distinct configurations:
+\begin{align}
+ \mathcal A_n(\mathbf t)&\le \F(\Gamma)/8+o(1)
+               &&\text{in the Weil--Petersson case},\label{sharp}\\
+ \mathcal A_n(\mathbf t)&\le C(1+\log n+n^{1-2\alpha})
+               &&\text{in the H\"older case}.\label{coarse}
+\end{align}
+In the first case also $\mathcal A_n\le C-cL_n$ with $c>0$.
+\end{lem}
+\begin{proof}
+In both cases $\|K\|<1$ and $K$ is compact. For Weil--Petersson curves
+$B$ is Hilbert--Schmidt \cite[\S1]{JV}. In the H\"older case the
+Kellogg--Warschawski theorem \cite[Ch.~3]{PomBoundary} gives
+$G\in C^{1,\alpha}$ and continuous, nonzero $g'$ on $\T$. The quotient
+$(g(z)-g(w))/(z-w)$ extends continuously without zeros to the product of
+the closed exteriors, including the diagonal and infinity. Near the
+boundary diagonal one can integrate $g'$ on exterior paths of length
+at most $\pi |z-w|/2$. The curve is bi-Lipschitz parametrized, hence
+a quasicircle. The exterior maps $g_r(z)=g(rz)/r$ have compact Grunsky
+matrices and $g_r-g$ has Lipschitz seminorm tending to zero. Thus
+$g+\lambda(g_r-g)$ is univalent in the exterior for $|\lambda|\le T_r$ with $T_r\to\infty$. Test its Grunsky matrix against any two
+finite unit vectors. This gives a holomorphic function of $\lambda$
+bounded by one by the Grunsky inequality. Cauchy's estimate bounds the
+difference of its values at $0,1$ by $(T_r-1)^{-1}$. This proves norm
+convergence and compactness.
+
+The simultaneous rotation multiplier on $B$ is an average of $U_v B U_v$
+against $J_M(v)$, where $U_v=\operatorname{diag}(e^{imv})$. Its norm
+as a map on matrices is uniformly bounded by \eqref{moment}. Approximation
+by finite sections implies $K_{\chi,M}\to K$ in norm. In the
+Weil--Petersson case $V_{\chi,M}\to D$ in norm as well. In the other
+case $\log g'$ has a $C^\alpha$ boundary value. Parseval applied to
+its difference by an angle $1/J$ gives
+$\sum_{J\le m<2J}|d_m|^2\le C J^{-2\alpha}$, so
+$\|V_{\chi,M}\|^2\le C(1+\log n+n^{1-2\alpha})$ by dyadic summation.
+
+Take $\|K\|<\kappa<1$, then $\delta$ so small that $C_0\delta<1-\kappa$.
+On the first $M$ coordinates of each block put $\Delta_n=C_0m/n$
+and put it zero elsewhere. By Lemma~\ref{circle} the expression in
+\eqref{common} is at most
+\[
+ -\ip{Y}{A_nY}+\ip{V_{\chi,M}}{Y}\le
+ \tfrac14\ip{V_{\chi,M}}{A_n^{-1}V_{\chi,M}},\qquad
+ A_n=I+K_{\chi,M}-\Delta_n\ge (1-\kappa-C_0\delta)I .
+\]
+Since $\Delta_n\to0$ strongly, the inverse bound and the resolvent
+identity imply $A_n^{-1}\to(I+K)^{-1}$ strongly. This proves both
+bounds, by \eqref{energy}. To retain a negative multiple of $L_n$,
+use \eqref{power} only on $(1-c)L_n$ with $(1-c)(1-C_0\delta)>\kappa$.
+\end{proof}
+
+\section{Geometry at the scale of the point spacing}
+\subsection{Separation and the derivative at a Fekete point}
+For an angular interval $I$ write $|I|$ for its length. For each
+node put
+\[
+ I_i=\{t:d(t,t_i)<1/n\},\qquad \ellg_i=\diam G(I_i).
+\]
+We say that the nodes are separated if $d(t_i,t_j)\ge b/n$ for
+$i\ne j$, with $b>0$ independent of $n$.
+\begin{lem}\label{sepnodes}
+For any quasicircle the angles of a Fekete configuration are separated
+and $|R_i|\le C/\ellg_i$.
+\end{lem}
+\begin{proof}
+The map $g$ has a quasiconformal extension fixing infinity, hence a
+quasisymmetric extension to the plane, by the classical extension and
+distortion theorems (see \cite{AIM}). In particular for an exterior point
+$z$ with $|z-\xi_i|\ge 1/n$, $|g(z)-G(t_i)|\ge c\ellg_i$ by
+quasisymmetry at $\xi_i$. The fundamental Lagrange polynomial $P_i$
+at $G(t_i)$ is bounded by one on $\Gamma$ by maximality, hence in its
+interior. On the exterior, $|P_i(g(z))|\le |z|^{n-1}$ by the maximum
+principle. Consequently $|P_i|\le e$ on the disk of radius $c\ellg_i$
+about $G(t_i)$. Cauchy's estimate in the concentric half disk gives
+$|P_i'|\le C/\ellg_i$. At the center the derivative equals $R_i$.
+Integrating the derivative to any other node in this half disk
+bounds its distance below by $c'\ellg_i$. This lower bound is automatic
+for the remaining nodes. Quasisymmetry again gives separation.
+\end{proof}
+
+\subsection{Oscillation of a Weil--Petersson map}
+For a Weil--Petersson curve put
+$\omega(t)=\log g'(e^{it})\in H^{1/2}(\T)$. For an interval $I$ of
+center $t_I$ and length at most $2\pi$ set
+\[
+ \omega_I=\av{I}\omega,\quad A_I=i e^{it_I}\exp\omega_I,\quad
+ \Theta(I)^2=|I|^2+\av{I}|\omega-\omega_I|^2 .
+\]
+For the full circle choose the center arbitrarily. Constants below may
+depend on the curve. Quantities denoted by $\asymp$ bound each other
+up to finite positive constants.
+\begin{lem}\label{wpgeometry}
+The function $G$ is absolutely continuous, and
+\begin{equation}\label{relative}
+   \av{I}|G'-A_I|^2\le C |A_I|^2\Theta(I)^2,\qquad
+   \diam G(I)\asymp |I||A_I|.
+\end{equation}
+For nested intervals $I\subset J$,
+\begin{equation}\label{doubling}
+   |A_I/A_J|+|A_J/A_I|\le C(|J|/|I|)^C .
+\end{equation}
+There exists a summable sequence $e_k\ge0$, $k\ge0$, such that for any
+family of intervals of lengths comparable to $2^{-k}$ and overlap at
+most $H$,
+\begin{equation}\label{sums}
+      \sum_I\Theta(I)^2\le C H e_k .
+\end{equation}
+Here the length comparison constants must be fixed in advance.
+\end{lem}
+\begin{proof}
+The difference integral of $\omega$ with kernel $d(t,s)^{-2}$ is finite,
+by the Fourier formula for $H^{1/2}$. Hence its mean square oscillation
+on $I$ tends uniformly to zero with $|I|$, by absolute continuity of
+that integral. Telescoping the averages, with lengths at most doubling
+at each step, gives \eqref{doubling}. For any fixed sufficiently large
+$C_1$ one can use
+\[
+ e_k=2^{-k}+2^{2k}\!
+ \iint_{d(s,t)\le C_1 2^{-k}}|\omega(s)-\omega(t)|^2\,\diff s\,\diff t .
+\]
+This gives \eqref{sums} by the double integral formula for the variance.
+The series converges by summing first over $k$ for each pair $(s,t)$.
+
+We give the exponential estimate needed for the relative error. For
+each fixed $p>0$,
+$\sup_I\av{I}\exp(p|\omega-\omega_I|)<\infty$.
+Indeed, start on any interval small enough that the mean absolute
+oscillation on it and all subintervals is at most $\epsilon$. Select
+the maximal dyadic subintervals on which the average of
+$|\omega-\omega_I|$ exceeds $2\epsilon$. They occupy at most half the
+parent and the change of means is at most $4\epsilon$. Repeat with
+the new means. Off a set of relative measure at most $2^{-j}$ the
+difference from the original mean is bounded by $(4j+2)\epsilon$
+a.e., by differentiation. Taking $\epsilon$ sufficiently small proves
+the bound. A finite cover gives global integrability and hence the
+bound for longer intervals as well.
+
+In fact on small intervals
+\begin{equation}\label{relativeexp}
+ \av{I}|\exp(\omega-\omega_I)-1|^2
+       \le C\av{I}|\omega-\omega_I|^2 .
+\end{equation}
+Stop instead at the first dyadic averages of
+$|\omega-\omega_I|$ exceeding one. Their intervals have total relative
+length at most the right-hand variance by Jensen's inequality, and the
+change of means is at most two. The exponential bound controls the
+average on each stopped interval by a constant. Off them the exponential
+is Lipschitz on the relevant range. For larger $I$ one may include
+$C|I|^2$ on the right in \eqref{relativeexp}, which suffices below.
+
+The radial logarithms are Poisson means of $\omega$. Jensen's inequality
+and the exponential bound imply uniform $L^p$ bounds for
+$g'(re^{it})$ for all fixed $1<p<\infty$. Take $p>2$. Almost everywhere radial convergence and uniform
+integrability of the squares give strong $L^2$ convergence.
+Passing to the boundary in the angular derivative gives $G'=ie^{it}\exp\omega$
+in $L^2$, so $G$ is absolutely continuous. Equation \eqref{relativeexp}
+and the increment of $ie^{it}$ prove the first estimate in
+\eqref{relative}. Integrate along $I$ to obtain the diameter estimate
+and, for $|I|\le\pi$, the same two-sided estimate for the chord between
+the endpoints. For small intervals use $\Theta(I)\to0$ and for the
+others use compactness and injectivity.
+\end{proof}
+
+\section{The high frequencies}
+The next formula is uniform over separated configurations with any
+fixed separation constant $b>0$. It requires no regular parametrization
+in the Weil--Petersson case.
+
+\begin{prop}\label{sample}
+For every fixed $\delta>0$ and $M=\lfloor\delta n\rfloor$ one has
+\begin{equation}\label{sampling}
+  \mathcal M_n(\mathbf t)=\mathcal A_n(\mathbf t)
+   +2\Rea\sum_{i=1}^n R_i (G-G_M)(t_i)+\mathcal R_n(\mathbf t).
+\end{equation}
+For a Weil--Petersson curve, $\mathcal R_n=o(1)$.
+For a regular $C^{1,\alpha}$ curve,
+$\mathcal R_n=O(1+\log n+n^{1-2\alpha})$.
+\end{prop}
+\begin{proof}
+Write $p_i(h)=G(t_i+h)-G(t_i)$ and
+\[
+   v_{ij}=\frac{p_i(h)-p_j(h)}{G(t_i)-G(t_j)},\qquad U=1+n|h|.
+\]
+In both cases the curve is a quasicircle. Power quasisymmetry of the
+extension of $g$ gives
+$C^{-1}U^{-C}\le |1+v_{ij}|\le C U^C$.
+Indeed the two chords in the parameter circle have the same length
+and their endpoints are within $O(U)$ times that length of one another.
+Compare distances from one endpoint by quasisymmetry and the triangle
+inequality, then interchange the chords. Thus
+\begin{equation}\label{taylor}
+ |\log|1+v_{ij}|-\Rea v_{ij}|\le C(1+\log U)|v_{ij}|^2
+\end{equation}
+by Taylor expansion for $|v_{ij}|<1/2$ and the preceding bounds
+otherwise. The sum of the linear terms is $2\Rea\sum_i R_i p_i(h)$,
+giving \eqref{sampling} with
+\[
+ \mathcal R_n=-\int_{-\pi}^{\pi}J_M(h)
+    \sum_{i\ne j}\big(\log|1+v_{ij}|-\Rea v_{ij}\big)\,\diff h .
+\]
+In the H\"older case
+$|v_{ij}|\le C|h|d(t_i,t_j)^{\alpha-1}$ by integrating the difference
+of the derivatives and using the lower Lipschitz bound. At distances
+in $[k/n,(k+1)/n)$ there are $O_b(1)$ points per node. Use separation
+also in the first interval. The sum of the squares is bounded by
+$C U^2(1+\log n+n^{1-2\alpha})$, which proves the stated estimate
+by \eqref{moment}.
+
+Now assume the curve is Weil--Petersson. We first show, uniformly
+in the configuration, that
+\begin{align}
+ &\sum_{i\ne j}|v_{ij}|^2\le C U^C,\label{allpairs}\\
+ &\lim_{a\downarrow0}\ \sup_{n,\,U\le T}
+    \sum_{0<d(t_i,t_j)\le a}|v_{ij}|^2=0
+                           \quad\text{for each fixed }T.\label{smallpairs}
+\end{align}
+Group pairs according to distance in $(r/2,r]$ for
+$r=\pi 2^{-k}$, $k\ge0$. Only $nr\ge b$ is needed. Partition the
+circle into intervals of length $r$ and assign a pair to the interval
+containing its first point. Enlarge each such interval concentrically
+to $J$ of length $\min(2\pi,C_b U r)$ so it contains both points,
+their shorter connecting arc and their shifts through $h$. By
+\eqref{relative}, its chord assertion and \eqref{doubling},
+\[
+ |G(t_i)-G(t_j)|\ge c U^{-C}r|A_J|.
+\]
+There are $O_b(nr)$ points involved for this cell, since both points
+are within $r$ of the original interval. By Cauchy--Schwarz and
+separation, over these points
+\[
+ \sum_i |p_i(h)-h A_J|^2
+ \le C_b |h| U\int_J|G'-A_J|^2
+ \le C_b |h| U |J| |A_J|^2\Theta(J)^2 .
+\]
+Here the arcs traversed by a shift have overlap $O_b(U)$. Subtraction
+of the common linear term in the numerator therefore bounds the cell's
+contribution by $C U^C\Theta(J)^2$, using $n|h|\le U$.
+At a fixed scale the enlarged intervals have overlap $O_b(U)$
+and length comparable to $2^{-(k-\lceil\log_2 U\rceil)_+}$.
+Lemma~\ref{wpgeometry} proves \eqref{allpairs} upon summation in $k$,
+since the coarsest scale is repeated at most $O(1+\log U)$ times.
+For bounded $U$ the tail tends uniformly to zero, proving
+\eqref{smallpairs}.
+
+By \eqref{moment} and \eqref{taylor} we may first discard the
+range of large $U$, then the pairs at small distance, with arbitrarily
+small error. We detail the cancellation for $d(t_i,t_j)>a>0$, for
+which the denominators are bounded below by a positive constant.
+For bounded $U$, uniform continuity gives $\max |v_{ij}|\to0$ on
+these pairs. Thus \eqref{allpairs} allows us to replace the Taylor
+remainder by $-\Rea(v_{ij}^2)/2$ there. For a smooth periodic
+approximation $H$ to $G$ in $W^{1,2}$ replace the numerator in
+$v_{ij}$ by $h(H'(t_i)-H'(t_j))$, keeping the denominator unchanged.
+The squared $\ell^2$ error over these pairs is at most
+\[
+ C_a n\big(|h|U\|G'-H'\|_2^2+C_H n|h|^4\big).
+\]
+This follows by the same shift-overlap estimate. For fixed $U$ bound,
+Cauchy--Schwarz now permits the replacement with error as small as
+desired for large $n$. The resulting quadratic term is a multiple
+of $h^2$ with coefficient $O_{a,H}(n^2)$ and integrates to $o(1)$
+by \eqref{moment}. To justify the order of these cutoffs, for fixed
+$a$ the integral of the squared replacement error over \emph{all}
+$h$ against $|J_M|$ is bounded by
+$C_a\|G'-H'\|_2^2+O_{a,H}(n^{-2})$, directly from the last display.
+The original squares and the Taylor remainders have uniformly small
+tails by \eqref{allpairs}. Thus the quadratic replacement can be made
+on the full integration range after taking the limit of the Taylor
+error for fixed $a$. This proves the uniform little $o$.
+\end{proof}
+
+\begin{lem}\label{samplingenergy}
+Suppose $\Gamma$ is Weil--Petersson. With any fixed separation constant,
+\begin{equation}\label{energies}
+ \sum_{q\ge1}\ \max_{2^q\le n<2^{q+1}}\ \sup_{\mathbf t}
+       \sum_{i=1}^n
+       \frac{|(G-G_M)(t_i)|^2}{\ellg_i^2}<\infty ,
+\end{equation}
+where the supremum is over separated configurations and one may omit
+the finitely many blocks with $M<1$.
+\end{lem}
+\begin{proof}
+For each $i$ split the integral of $J_M(h)p_i(h)$ into the region
+$|h|\le 1/n$ and the symmetric shells
+$2^{l-1}/n<|h|\le 2^l/n$, $l\ge1$, intersected with $[-\pi,\pi]$.
+Use $l=0$ for the first region. On each piece take $J_{il}$ centered
+at $t_i$ of radius $\min(\pi,2^l/n)$. By evenness of $J_M$ we can
+subtract $h A_{J_{il}}$ separately on every piece. By
+\eqref{relative} and \eqref{doubling},
+\[
+ |p_i(h)-h A_{J_{il}}|\le C|J_{il}||A_{J_{il}}|\Theta(J_{il})
+                         \le C2^{Cl}\ellg_i\Theta(J_{il}).
+\]
+The rapid decay in \eqref{moment} and Cauchy--Schwarz give
+\[
+   \frac{|(G-G_M)(t_i)|^2}{\ellg_i^2}
+        \le C\sum_{l\ge0}2^{-4l}\Theta(J_{il})^2 .
+\]
+On block $q$ the intervals for fixed $l$ have overlap at most
+$C_b2^l$ by separation, and lengths comparable to $2^{-(q-l)_+}$.
+By \eqref{sums} the inner sum over nodes in \eqref{energies} is
+at most $C\sum_l2^{-3l}e_{(q-l)_+}$ independently of $n$ in the block.
+This is summable in $q$.
+\end{proof}
+
+\section{Proofs of the growth bounds}
+\begin{proof}[Proof of Theorem~\ref{wpbound}]
+Take a Fekete configuration. By \eqref{sharp}, Lemma~\ref{sepnodes},
+Proposition~\ref{sample} and Cauchy--Schwarz,
+\[
+  0\le M_n\le C+C\sqrt n
+      \left(\sum_i\frac{|(G-G_M)(t_i)|^2}{\ellg_i^2}\right)^{1/2}.
+\]
+Lemma~\ref{samplingenergy} proves \eqref{dyadic}. For the converse use
+\eqref{model} with $N_j=2^j$, $c_j=\varepsilon 2^{-j/2}a_j$.
+Cauchy--Schwarz gives $\sum c_j<1/2$ for small enough $\varepsilon$,
+and $\sum N_j c_j^2=\varepsilon^2\|a\|_2^2$. The derivative is
+$1/2$-H\"older by the geometric sum estimate below. Apply \eqref{basic}
+and $d_{N_j}\ge c_j$ to finish.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{regularity}]
+Recall that $G$ is regular $C^{1,\alpha}$. By \eqref{moment} and evenness
+of $J_M$,
+\begin{equation}\label{smooth}
+ \|G-G_M\|_\infty+M^{-1}\|G'-G_M'\|_\infty\le C M^{-1-\alpha}.
+\end{equation}
+Indeed subtract the first Taylor polynomial for $G$ and the constant
+for $G'$. At Fekete nodes $\ellg_i\asymp n^{-1}$, so
+\eqref{sampling}, Lemma~\ref{sepnodes}, \eqref{coarse} and \eqref{smooth}
+give
+\[
+     M_n\le C(1+\log n+n^{1-2\alpha}+n^{1-\alpha}),
+\]
+as desired. For the endpoint, integrate on disjoint intervals of
+length $c/n$ centered at the nodes. The central value of $|G-G_M|$
+is at most its average plus the integral of $|G'-G_M'|$ there.
+If $\Gamma$ is Weil--Petersson, \eqref{sampling} and \eqref{sharp}
+therefore yield
+\begin{equation}\label{central}
+  M_n\le \F(\Gamma)/8+C\big(n^2\|G-G_M\|_1+n\|G'-G_M'\|_1\big)+o(1).
+\end{equation}
+
+Suppose $E_N(G)_1=O(N^{-2})$. Because the cutoff is uniformly bounded
+on $L^1$ and reproduces degree $\lfloor N/2\rfloor$,
+$\|G-G_N\|_1\le C E_{\lfloor N/2\rfloor}(G)_1$. For $J\ge2$ put
+$T_J=G_{2J}-G_J$. Bernstein's inequality gives
+$\|T_J'\|_1\le 2J\|T_J\|_1=O(J^{-1})$. Summing on $J=2^jN$ gives
+$\|G'-G_N'\|_1=O(N^{-1})$. Both conclusions hold with little $o$
+under the little $o$ hypothesis on $E_N(G)_1$.
+
+For clarity the big $O$ condition here already implies membership in
+the Weil--Petersson class under our H\"older assumption. Indeed,
+$\|T_J'\|_\infty=O(J^{-\alpha})$ by \eqref{smooth}, so
+\[
+        \|T_J'\|_{H^{1/2}}
+          \le C J^{1/2}\big(\|T_J'\|_1\|T_J'\|_\infty\big)^{1/2}
+          =O(J^{-\alpha/2}).
+\]
+Dyadic summation shows that $G'\in H^{1/2}$. Since $g'$ is continuous
+and nonvanishing on $\T$, its normalized logarithm has the same
+regularity by local Lipschitz continuity of logarithm and the difference
+quotient formula. Now \eqref{central}, \eqref{sharp} and
+Proposition~\ref{lower} give both claims of part 2.
+
+If $G\in W^{2,1}$ then $\|G-G_N\|_1\le C N^{-2}\|G''\|_1$ by the
+integral Taylor remainder and the vanishing first moment of the
+smoothing kernel. Apply this estimate to the difference between $G$
+and a fixed trigonometric polynomial approximating it in $W^{2,1}$.
+Reproduction of the polynomial for large $N$ gives little $o$.
+For a regular $C^{1,1}$ boundary the unit tangent as a function of
+arclength is Lipschitz. The Kellogg--Warschawski theorem first gives
+a regular $C^{1,\alpha}$ parametrization $G$ for any fixed $\alpha<1$.
+Thus $G'/|G'|$ is Lipschitz in $t$, and the identity
+$G'(t)=ie^{it}g'(e^{it})$ implies that the continuous boundary value
+of $\Ima\log g'$ is Lipschitz, by taking local arguments. The real
+part is its harmonic conjugate up to sign and constant, and hence
+lies in $W^{1,2}$ by the Fourier multiplier formula. It follows that
+$G'\in W^{1,2}$ and $G\in W^{2,1}$.
+
+For sharpness return to \eqref{model}, now with arbitrary integers
+$2\le N_1<N_2<\cdots$ satisfying $N_{j+1}\ge2N_j$. Take positive $c_j$
+with $\sum c_j<1/2$. Whenever $c_j\le C N_j^{-\alpha}$, the trace
+of $g'$ is $C^\alpha$. Indeed
+$\sum_j c_j\min(2,N_j|t|)=O(|t|^\alpha)$ by splitting at
+$N_j=1/|t|$ and summing two geometric bounds. For $\alpha>1/2$,
+$c_j=\varepsilon N_j^{-\alpha}$ gives $\sum N_j c_j^2<\infty$
+and $M_{N_j}\ge\varepsilon N_j^{1-\alpha}/2$. For
+$r_n=o(\sqrt n)$ positive, choose $N_j$ successively so that
+$r_{N_j}/\sqrt{N_j}\le j^{-3}$ and take
+$c_j=\varepsilon/(j\sqrt{N_j})$. Then
+$\sum N_j c_j^2=\varepsilon^2\sum j^{-2}<\infty$ and
+$M_{N_j}/r_{N_j}\ge\varepsilon j^2/2$. These examples prove part 3.
+Without the Weil--Petersson restriction the choice
+$c_j=\varepsilon N_j^{-\alpha}$ attains the power bound in part 1
+for all $0<\alpha<1$.
+
+Finally choose $N_j=2^{2^j}$ and $c_j=\varepsilon/N_j$.
+The tail of the series for $G$ after retaining frequencies at most $N$
+in absolute value is $O(N^{-2})$ in supremum norm, by lacunarity.
+Thus part 2 gives boundedness. To determine the lower limit take
+$n_j=\lfloor\sqrt{N_jN_{j+1}}\rfloor$. For large $j$ the cutoff
+at $\lfloor\delta n_j\rfloor$ reproduces exactly the terms through $j$
+and removes all subsequent terms. The two errors in \eqref{central}
+are respectively $O(n_j^2/N_{j+1}^2)$ and $O(n_j/N_{j+1})$.
+Hence $M_{n_j}\to\F(\Gamma)/8$ by \eqref{sharp} and
+Proposition~\ref{lower}. On the other hand,
+$M_{N_j}\ge\varepsilon/2$. The Dirichlet bound in the proof of
+Theorem~\ref{obstruction} gives $\|D\|^2=O(\varepsilon^2)$.
+The matrix norm tends to zero as $\varepsilon\to0$ by the same
+holomorphic perturbation argument as in Lemma~\ref{averaged}, now about
+the identity. Therefore $\F(\Gamma)=O(\varepsilon^2)$ by
+\eqref{energy}, and a fixed sufficiently small $\varepsilon>0$
+gives the strict gap in part 4.
+\end{proof}
+\section{A criterion at the critical approximation rate}
+\label{sec:critical}
+Let $E_N(G)_p$ be the best $L^p$ error of approximation of
+$G(t)=g(e^{it})$ by trigonometric polynomials of degree at most $N$.
+All angular integrals use $\diff\mu(t)=\diff t/(2\pi)$. We assume
+that $G$ is a regular parametrization, so $G'$ is continuous and
+nonvanishing. The approximation hypothesis below implies that $G'$
+is H\"older continuous.
+
+\begin{theorem}\label{thm:critical}
+Assume $G$ regular as above. Suppose that $E_N(G)_p=O(N^{-2})$ for some $1<p\le\infty$. Then
+\[
+ \liminf_{n\to\infty}M_n(\Gamma)=\F(\Gamma)/8,\qquad
+ \sup_{n\ge2} M_n(\Gamma)<\infty .
+\]
+For any $\epsilon>0$, the number of indices $n$ in each interval
+$[X,2X)$ with $|M_n(\Gamma)-\F(\Gamma)/8|>\epsilon$ is bounded
+independently of $X$. The following conditions are equivalent.
+\begin{enumerate}
+\item $M_n(\Gamma)$ converges.
+\item $M_n(\Gamma)\longrightarrow\F(\Gamma)/8$.
+\item $m^2 b_m\longrightarrow0$, where $b_m$ is the coefficient
+of $z^{-m}$ in $g$.
+\item $m d_m\longrightarrow0$.
+\end{enumerate}
+More precisely, on any sequence of indices $n\to\infty$, convergence
+to $\F(\Gamma)/8$ holds if and only if
+\begin{equation}\label{crit:modes}
+   n^2 b_{kn+\ell}\longrightarrow0
+   \qquad(k\in\N,\ \ell\in\mathbb Z\text{ fixed})
+\end{equation}
+on that sequence.
+\end{theorem}
+
+\begin{remark}
+If the approximation hypothesis holds and $G'$ vanishes somewhere,
+then $M_n\to+\infty$. Indeed $G'$ is H\"older continuous by the
+argument below. At a zero it would give
+$|G(t+h)-G(t)|=O(|h|^{1+\alpha})$ for some $\alpha>0$.
+For a Weil--Petersson curve the proof of Lemma~\ref{wpgeometry}
+gives a lower bound $c_\epsilon |h|^{1+\epsilon}$ for each
+$\epsilon>0$. To see this, telescope the averages of $\omega$ as
+in \eqref{doubling}, using that the change at a doubling is uniformly
+$o(1)$ on small scales. Thus $|\omega_I|\le C_\epsilon+
+\epsilon\log(1/|I|)$ there. Apply the chord estimate and then
+Proposition~\ref{lower}.
+\end{remark}
+
+\subsection{Cutoff errors at separated points}
+We may decrease $p$ and assume $1<p\le2$. For the smooth Fourier
+cutoff $G_J$ of multiplier $\chi(m/J)$ one has
+$\|G-G_J\|_p\le C E_{\lfloor J/2\rfloor}(G)_p$ by uniform boundedness
+on $L^p$ and reproduction. Put $T_J=G_{2J}-G_J$. Then
+$\|T_J\|_p=O(J^{-2})$, so that by the Bernstein and Nikol'skii
+inequalities,
+\[
+ \|T_J'\|_q=O(J^{-1+1/p-1/q}),\qquad p\le q\le\infty .
+\]
+Taking $q=\infty$ and summing on dyadic scales with the increment
+bound $\|T_J'(\cdot+h)-T_J'\|_\infty\le C\min(1,J|h|)\|T_J'\|_\infty$
+gives $G'\in C^{1-1/p}$. Taking $q=2$ gives
+$G'\in H^s$ for any $1/2<s<\min(1,3/2-1/p)$. The same holds for
+the boundary values of $g'$, $1/g'$ and $\log g'$ by nonvanishing
+and the difference quotient formula, using local branches for the
+logarithm. Thus the curve is Weil--Petersson.
+
+Fix a sufficiently small $\delta>0$, put $M=\lfloor\delta n\rfloor$
+and $H^{\rm hi}_n=G-G_M$. Dyadic summation gives
+\begin{equation}\label{crit:rate}
+ \|H^{\rm hi}_n\|_p+n^{-1}\|(H^{\rm hi}_n)'\|_p=O(n^{-2}),\qquad
+ \|H^{\rm hi}_n\|_\infty=O(n^{-2+1/p}).
+\end{equation}
+For any points $t_i$ at pairwise circular distances at least $a/n$
+with $a>0$ fixed,
+\begin{equation}\label{crit:sample}
+          \frac1n\sum_i |n^2 H^{\rm hi}_n(t_i)|^p=O_a(1).
+\end{equation}
+Indeed averaging over disjoint intervals of length $a/(2n)$ about
+the $t_i$ and using H\"older's inequality gives
+$n^{-1}\sum_i|v(t_i)|^p\le C_{a,p}(\|v\|_p^p+n^{-p}\|v'\|_p^p)$.
+In particular, for $r_i=H^{\rm hi}_n(t_i)$,
+\begin{equation}\label{crit:small}
+        \sum_i|r_i|=O(n^{-1}),\qquad
+         n^2\sum_i |r_i|^2=O(n^{-1+1/p})=o(1).
+\end{equation}
+
+For ordered angles let $\xi_i=e^{it_i}$, $z_i=G(t_i)$ and
+recall $R_i=\sum_{j\ne i}(z_i-z_j)^{-1}$.
+Put $J=M$. By \eqref{common} and Proposition~\ref{sample}, the rotation expansion for
+separated configurations reads
+
+\begin{align}\label{crit:base}
+ \mathcal M_n(\mathbf t)&=\sum_{i\ne j}\log|z_i-z_j|-n\log n \notag\\
+  &=-L_n-\ip{Y_n}{K_{\chi,M}Y_n}+\ip{V_{\chi,M}}{Y_n}
+                         +2\Rea\sum_i r_iR_i+o(1).
+\end{align}
+Here $x_m=\sum_i \xi_i^{-m}$ and
+$Y_n=(\Rea(x_m/\sqrt m),-\Ima(x_m/\sqrt m))_{m\le J}$, extended
+by zero. The matrices and vectors converge to $K$ and $D$ in norm.
+
+At a maximizing configuration the angles are separated and
+$|R_i|=O(n)$ by Lemma~\ref{sepnodes}. Thus \eqref{crit:small},
+\eqref{crit:base} and Lemma~\ref{averaged} give
+$0\le M_n\le C-cL_n$, with $c>0$. This proves boundedness of
+both $M_n$ and the maximizing configurations' circle deficits.
+
+
+\subsection{Compactness of phases}
+Number the angles increasingly on the line, continuing by
+$t_{j+n}=t_j+2\pi$. Put $s_j=2\pi j/n$ and $u_j=n(t_j-s_j)$, so
+$u_{j+n}=u_j$. By a cyclic change of labels with corresponding lifts,
+we can take $n^{-1}\sum_{j=0}^{n-1}u_j\in[0,2\pi)$. Let $u^{[n]}$ be
+the real step function equal to $u_j$ on $[s_j,s_{j+1})$.
+
+\begin{lem}\label{crit:compact}
+If $L_n=O(1)$, the functions $u^{[n]}$ are precompact in $L^2$.
+On a subsequence converging to $u$, one has
+\[
+   \liminf L_n\ge\sum_{m\ge1}m|\widehat u(m)|^2,\qquad
+   x_m\longrightarrow-im\widehat u(m)\quad(m\ge1\text{ fixed}).
+\]
+Here $\widehat u(m)=\int e^{-imt}u(t)\,\diff\mu(t)$.
+For fixed smooth real $u$, the trial configurations
+$t_j=s_j+u(s_j)/n$ attain equality in the first formula in the limit.
+\end{lem}
+
+\begin{proof}
+Write $V(x)=-\log(2\sin(x/2))$ on $0<x<2\pi$ and
+$\Delta_{jk}=t_{j+k}-t_j$ for $1\le k<n$. Since
+$\sum_j(\Delta_{jk}-s_k)=0$,
+\[
+ L_n=\sum_{j,k}
+  \big(V(\Delta_{jk})-V(s_k)-V'(s_k)(\Delta_{jk}-s_k)\big).
+\]
+All terms are nonnegative. As $V''(x)=1/(4\sin^2(x/2))\ge1/x^2$,
+each is at least $r-1-\log r$ with $r=\Delta_{jk}/s_k$.
+The same is true with $r=(2\pi-\Delta_{jk})/(2\pi-s_k)$
+by symmetry. Thus both ratios stay between positive constants.
+Consequently the angles are separated. Taylor's formula and
+$V''(x)\asymp\min(x,2\pi-x)^{-2}$ give
+\begin{equation}\label{crit:dft}
+ L_n\ \gtrsim\
+ \frac1{n^2}\sum_{j=0}^{n-1}\sum_{k=1}^{n-1}
+       \frac{|u_{j+k}-u_j|^2}{|1-e^{is_k}|^2}
+  =\sum_{m=1}^{n-1}\frac{m(n-m)}n|\widetilde u_m|^2 ,
+\end{equation}
+where $\widetilde u_m=n^{-1}\sum_j e^{-ims_j}u_j$. The equality
+follows by discrete Parseval and summing the squared modulus of
+$1+z+\cdots+z^{m-1}$ over the nontrivial $n$th roots.
+
+The right side controls the $L^2$ mass in discrete frequencies
+$\min(m,n-m)>J$ by $O(1/J)$. For the remaining frequencies the
+corresponding step functions converge to the continuous exponential
+basis as $n\to\infty$ with $J$ fixed. Together with the bounded mean,
+this proves precompactness. For fixed $m\ge1$ and $n>m$,
+\[
+ x_m=\sum_j e^{-ims_j}\big(e^{-imu_j/n}-1\big)
+     =-im\widetilde u_m+O_m(n^{-1}\|u^{[n]}\|_2^2).
+\]
+The asserted lower bound follows from the circle inequality by keeping
+finitely many modes and then increasing their number.
+
+For the trial configurations the angular map $s\mapsto s+u(s)/n$
+is increasing for all sufficiently large $n$. The two ratios above
+are $1+O_u(n^{-1})$ uniformly. Thus Taylor's formula expresses
+$L_n$ as $(1+O_u(n^{-1}))/2$ times the middle expression in
+\eqref{crit:dft}. For $u_j=u(s_j)$ one has
+$\widetilde u_m=\sum_{k\in\mathbb Z}\widehat u(m+kn)$, so rapid decay
+of the Fourier coefficients gives the limit
+$\frac12\sum_{m\in\mathbb Z}|m||\widehat u(m)|^2$, as claimed.
+\end{proof}
+
+\begin{lem}\label{crit:force}
+On any sequence of configurations with bounded $L_n$ and the above
+choice of lifts, put $B_0(t)=1/(e^{it}g'(e^{it}))$. Then
+\begin{equation}\label{crit:forces}
+  2\Rea\sum_i r_iR_i
+       =\frac1n\Rea\sum_i n^2r_i B_0(s_i)+o(1).
+\end{equation}
+The same holds for the smooth trial configurations. The assertion only requires $G$ regular $C^{1,\alpha}$, $L_n=O(1)$, bounded mean of the lifted phases and the two bounds in \eqref{crit:small}, with the second read as $n^2\sum_i|r_i|^2=o(1)$.
+\end{lem}
+\begin{proof}
+For some $\alpha>0$, the kernel
+\[
+ F(t,v)=\frac1{G(t)-G(v)}
+       -\frac1{g'(e^{it})(e^{it}-e^{iv})}
+\]
+is $O(|e^{it}-e^{iv}|^{\alpha-1})$ for $t\ne v$ by the
+$C^{1,\alpha}$ Taylor estimate. Its mean in $v$ is zero. Indeed, for
+fixed $t$, replace $e^{iv}$ by $\rho e^{iv}$ with $\rho>1$ in both
+terms, interpreting $G(v)$ as $g(\rho e^{iv})$. The mean is zero by
+analyticity and vanishing at infinity, and the same integrable bound
+holds as $\rho\downarrow1$ by boundary regularity.
+The empirical angular measures converge to $\mu$ by the boundedness
+of $\|u^{[n]}\|_2$. Therefore
+$n^{-1}\sum_{j\ne i}F(t_i,t_j)=o(1)$ uniformly in $i$. To see this,
+use a continuous cutoff at distance $\eta$ from the diagonal. The
+truncated kernels are a compact family in the uniform norm and the
+discarded contribution is $O(\eta^\alpha)$ by separation.
+
+Writing $k_*=\min(k,n-k)$, the gap bounds used in \eqref{crit:dft}
+and $|e^{ix}-e^{iy}|\le|x-y|$ yield
+\[
+ \left|\sum_{j\ne i}\frac1{\xi_i-\xi_j}
+                  -\frac{n-1}{2\xi_i}\right|
+ \le Cn\sum_{k=1}^{n-1}\frac{|u_{i+k}-u_i|}{k_*^2}.
+\]
+Here $\sum_{k=1}^{n-1}(1-e^{is_k})^{-1}=(n-1)/2$.
+The right side has $\ell^2$ norm over $i$ bounded by $O(n)$,
+by Cauchy--Schwarz and \eqref{crit:dft}. Thus its pairing with
+$(r_i/g'(\xi_i))_i$ is $o(1)$ by \eqref{crit:small}. Combining these
+estimates gives \eqref{crit:forces} first with $B_0(t_i)$.
+Finally $\max_i|t_i-s_i|=O(n^{-1/2})$ by the $L^2$ bound, so uniform
+continuity and \eqref{crit:small} allow the replacement by $B_0(s_i)$.
+\end{proof}
+
+\subsection{The limiting variational problem}
+For $s_j\le t<s_{j+1}$ and $v\in\R$ define
+\[
+                 W_n(t,v)=n^2 H^{\rm hi}_n(s_j+v/n).
+\]
+On any bounded $v$ interval $I$ there is a bound
+\begin{equation}\label{crit:Sob}
+   \int_{\T}\|W_n(t,\cdot)\|_{W^{1,p}(I)}^p\,\diff\mu(t)\le C_I .
+\end{equation}
+Indeed on $I=[0,2\pi]$ this follows by a change of variables from
+\eqref{crit:rate} since $\partial_v W_n=n(H^{\rm hi}_n)'(s_j+v/n)$.
+An integer translate by $2\pi$ just permutes the cells. By
+reflexivity and a diagonal extraction, every subsequence has a further
+subsequence converging weakly in $L^p(\T;W^{1,p}(I))$ for each
+$I=[-j,j]$, $j\ge1$. Denote the consistent limit by $W$. The identity
+$W_n(t,v+2\pi)=W_n(t+2\pi/n,v)$ and strong continuity of translations
+on test functions imply that $W$ is periodic in $v$. Use the continuous
+representative in $v$ for almost every $t$.
+
+For fixed integers $\ell,k$ use the convention $e^{-i\ell t-ikv}$
+in the Fourier integral. Then
+\begin{equation}\label{crit:alias}
+ \widehat W(\ell,k)=\lim_n n^2\widehat H^{\rm hi}_n(\ell+kn)
+ =\begin{cases}
+        \displaystyle\lim_n n^2 b_{|k|n-\ell},&k<0,\\
+        0,&k\ge0 .
+   \end{cases}
+\end{equation}
+All limits involving $W$ are along the extracted subsequence.
+For the first equality replace $e^{-i\ell t}$ on the $j$th cell by
+$e^{-i\ell(s_j+v/n)}$ at a cost $O_\ell(n^{-1})$ by \eqref{crit:Sob},
+and set $x=s_j+v/n$, observing $e^{-ikv}=e^{-iknx}$.
+The second equality uses the cutoff and the exterior Laurent series.
+In particular $W$ has mean zero in $v$.
+
+On the subsequences of Lemma~\ref{crit:compact}, with $W_n$ converging
+weakly as above and $u^{[n]}\to u$ in $L^2$, one has
+\begin{equation}\label{crit:composition}
+ \frac1n\sum_i n^2r_i B_0(s_i)
+          \longrightarrow\int B_0(t)W(t,u(t))\,\diff\mu(t).
+\end{equation}
+To justify this assertion, replace $B_0(s_i)$ by $B_0(t)$ in the
+step-function integral using \eqref{crit:sample}. For a fixed bounded
+measurable $v(t)$, integration of $B_0(t)W_n(t,v(t))$ is a continuous
+linear functional of $W_n$ in \eqref{crit:Sob} on an interval
+containing the range of $v$. This follows from one-dimensional Sobolev
+embedding, or approximation by simple $v$. For the phases clipped to
+$[-A,A]$, the replacement of the clipped $u^{[n]}$ by the clipped $u$
+costs $o(1)$ for each fixed $A$. Indeed the pointwise difference is
+bounded by
+$\|\partial_v W_n(t,\cdot)\|_{L^p([-A,A])}|u^{[n]}(t)-u(t)|^{1-1/p}$,
+and H\"older's inequality applies. Removing the clipping is uniform in
+$n$. The unclipped evaluations are bounded in $L^p$ by
+\eqref{crit:sample}, while evaluations at $\pm A$ are bounded there
+uniformly in $A$ by \eqref{crit:sample} on shifted regular grids.
+The set where clipping occurs has measure $O(A^{-2})$. For the limit
+one uses $\sup_v|W(t,v)|\in L^p(\T)$ by periodicity and
+\eqref{crit:Sob}. This proves \eqref{crit:composition}.
+
+For real $u\in H^{1/2}(\T)$ define
+\[
+  y_m(u)=-i\sqrt m\,\widehat u(m),\qquad
+  Y(u)=(\Rea y(u),-\Ima y(u))^t,\qquad
+  A(t,v)=\Rea\big(B_0(t)W(t,v)\big)
+\]
+and set
+\[
+  Q(u)=-\ip{Y(u)}{(I+K)Y(u)}+\ip{D}{Y(u)} .
+\]
+The phase parametrization has an analytic-curve antecedent in \cite[(2.4)--(2.8)]{Pom1}. The extra term here retains angular variation at frequencies comparable to $n$. We claim the following variational formula along the extracted
+subsequence.
+\begin{equation}\label{crit:formula}
+ \lim_n M_n(g)=
+ \sup_{u\in H^{1/2}(\T;\R)}
+      \left\{Q(u)+\int A(t,u(t))\,\diff\mu(t)\right\}.
+\end{equation}
+For the upper bound choose maximizing configurations along a further
+subsequence realizing the upper limit, and extract an $L^2$ limit $u$
+as in Lemma~\ref{crit:compact}. Then $Y_n\rightharpoonup Y(u)$ by
+the circle estimate and convergence of each coordinate. Since $K$ is
+compact on a Weil--Petersson curve and $K_{\chi,M}\to K$ in norm, the
+corresponding quadratic terms converge. The linear terms converge
+as well. Lemma~\ref{crit:compact}, \eqref{crit:base},
+\eqref{crit:forces} and \eqref{crit:composition} imply the desired
+upper bound. For the reverse bound use the smooth trial configurations
+from Lemma~\ref{crit:compact}, where the circle term converges with
+equality. Smooth functions are dense in $H^{1/2}$ and the integral
+term is continuous under $L^2$ convergence by continuity in $v$ and
+the integrable majorant $\sup_v |A(t,v)|$. This proves
+\eqref{crit:formula}.
+
+\subsection{Detection of the nonzero modes}
+The unperturbed maximum of $Q$ is $\F(\Gamma)/8$, achieved by all
+$u_*+a$, $a\in\R$, with
+$Y(u_*)=\frac12(I+K)^{-1}D$. Indeed the real-linear map $Y$ is
+onto the pair of real $\ell^2$ spaces and its kernel consists of
+constants. Averaging the integral term at $u_*+a$ over $a$ gives
+zero. We show that the supremum in \eqref{crit:formula} equals the
+unperturbed maximum \emph{only} for $W=0$.
+
+Assume equality. Fix a smooth real $h$ and $\tau\in\R$. Then
+\[
+  f_\tau(a)=\int A(t,u_*(t)+a+\tau h(t))\,\diff\mu(t)
+       \le \tau^2\ip{Y(h)}{(I+K)Y(h)}.
+\]
+The zero mean of $f_\tau$ and this upper bound imply
+$\|f_\tau\|_1=O_h(\tau^2)$. In particular $f_0=0$. For each
+nonzero integer $k$, writing $A_k(t)=\int A(t,v)e^{-ikv}\,\diff\mu(v)$,
+we obtain
+\[
+ \widehat f_\tau(k)=
+     \int A_k(t)e^{ik u_*(t)}e^{ik\tau h(t)}\,\diff\mu(t).
+\]
+Taking the derivative at $\tau=0$ gives
+$\int A_k(t)e^{ik u_*(t)}h(t)\,\diff\mu(t)=0$ for every smooth real
+$h$. Thus $A_k=0$ almost everywhere. The mode $k=0$ already vanishes,
+so $A=0$. By \eqref{crit:alias}, $B_0(t)W(t,v)$ has only strictly
+negative Fourier modes in $v$. Vanishing of its real part forces it
+to vanish. Since $B_0$ is nonzero, $W=0$, as required.
+
+\begin{proof}[Proof of Theorem~\ref{thm:critical}]
+Every subsequence admits the extraction used above. By
+\eqref{crit:alias} and \eqref{crit:formula}, condition
+\eqref{crit:modes} implies convergence to the unperturbed maximum.
+If it fails, pass to a subsequence where one fixed mode is bounded
+away from zero in modulus and then make the extraction. This gives
+a nonzero $W$ and a strictly larger limiting value, proving the
+subsequence criterion.
+
+Fix $\epsilon>0$. There exist a finite set of pairs $(k,\ell)$
+and $a>0$ such that all sufficiently large $n$ with
+$|M_n-\F(\Gamma)/8|>\epsilon$ satisfy $n^2|b_{kn+\ell}|\ge a$
+for at least one of the pairs. Otherwise exhaustion by finite sets
+and $a\downarrow0$ would contradict the subsequence criterion.
+For $p'=p/(p-1)$, Hausdorff--Young applied to $G$ minus a polynomial
+of degree $\lfloor X/2\rfloor$ with error $O(X^{-2})$ yields
+\[
+      \sum_{X\le m<2X}(m^2|b_m|)^{p'}=O(1).
+\]
+For each fixed pair, the relevant $m=kn+\ell$ with $n\in[X,2X)$
+are distinct and covered by a bounded number of such dyadic intervals.
+This proves the asserted count. In particular there are subsequences
+converging to $\F(\Gamma)/8$. Together with \eqref{crit:formula}
+this gives the lower limit. The equivalence of the first three
+conditions follows from the subsequence criterion on the full sequence.
+
+Finally $g'$ and $1/g'$ have absolutely summable Laurent coefficients
+since their traces are in $H^s$, $s>1/2$. The identities
+$z(\log g')'=zg''/g'$ and $zg''=g'z(\log g')'$ imply that the
+coefficient sequences of $z(\log g')'$ and $zg''$ belong to $c_0$
+simultaneously, since $\ell^1*c_0\subset c_0$.
+More explicitly the coefficients of $z^{-m}$ in $z(\log g')'$ and
+of $z^{-m-1}$ in $zg''$ are $m d_m$ and $m(m+1)b_m$, respectively.
+This proves the final equivalence.
+\end{proof}
+
+\subsection{Exterior asymptotics of the Fekete polynomials}
+For any choice of maximizing points $z_1,\ldots,z_n$ let
+$\Psi_n(w)=\prod_i(w-z_i)$. Pommerenke proved the following limit
+with $O(1/n)$ error on analytic curves \cite[Folgerung~2]{Pom2}.
+Here the subsequence matters.
+
+\begin{cor}\label{poly}
+Under the assumptions of Theorem~\ref{thm:critical}, on every
+subsequence on which $M_n\to\F(\Gamma)/8$ we have, for every $r>1$,
+\begin{equation}\label{exterior}
+      \frac{\Psi_n(g(z))}{z^n}\longrightarrow\sqrt{g'(z)}
+              \quad\text{uniformly on }|z|\ge r,
+\end{equation}
+where the square root is one at infinity. The same limit holds
+on the full sequence under the regularity assumptions of
+Theorem~\ref{regularity} with $E_N(G)_1=o(N^{-2})$.
+The big $O$ condition even in the uniform norm allows examples for
+which the normalized exterior polynomials have different subsequential
+limits for every choice of maximizing configurations.
+\end{cor}
+
+\begin{proof}
+For the first statement $W=0$ along each extraction. For the second,
+use \eqref{sampling} directly. As in \eqref{central}, the sampling term
+tends uniformly to zero at maximizing configurations. Boundedness of
+$L_n$ follows from Lemma~\ref{averaged}. In both cases every $L^2$
+limit $u$ of the lifted phases must satisfy $Q(u)=\F(\Gamma)/8$, by
+the upper bound argument for \eqref{crit:formula}. Thus
+$u=u_*+a$ for some constant $a$. In general, under the assumptions
+of Theorem~\ref{thm:critical}, every extracted phase limit at maximizing
+configurations attains the supremum in \eqref{crit:formula} for the
+corresponding $W$.
+
+To compute the associated exterior limit put
+$\ell_z(t)=\log((g(z)-G(t))/z)$, with value zero at $z=\infty$.
+It has mean zero in $t$ by \eqref{gr} and the expansion of
+$\log(1-e^{it}/z)$. Its first derivatives in $t$ are uniformly
+equicontinuous for $|z|\ge r$. On any extracted subsequence
+$u^{[n]}\to u$ in $L^2$,
+\[
+    \log\frac{\Psi_n(g(z))}{z^n}
+       =\sum_i \ell_z(t_i)\longrightarrow
+         \int u(t)\ell_z'(t)\,\diff\mu(t).
+\]
+Indeed $\sum_i\ell_z(s_i)=o(1)$ by the midpoint rule on cells
+centered at $s_i$, using the uniform modulus of the derivatives.
+Taylor's formula, $\max_i|u_i|/n=O(n^{-1/2})$ and
+$n^{-1}\sum_i|u_i|=O(1)$ give the assertion uniformly.
+
+With $y=y(u)$ as in \eqref{crit:formula}, write $w=\overline y$.
+The coefficient of $z^{-m}$ in the last integral is
+\[
+ -\frac{\overline{y_m}}{\sqrt m}
+       -\sum_{q\ge1}\sqrt q\,a_{mq} y_q
+   =-\frac1{\sqrt m}\big(w+B\overline w\big)_m .
+\]
+This follows by differentiating in $t$ in the Fourier sense.
+One may first take $u$ trigonometric and then pass in $H^{1/2}$
+by boundedness of $B$. For $u=u_*+a$ the block equation gives
+$w+B\overline w=d/2$, yielding $\tfrac12\log g'(z)$. Conversely,
+by strict contraction this limit determines $u$ modulo constants.
+This also proves convergence in \eqref{exterior} without further
+extraction in the first two cases.
+
+For failure under the big $O$ condition, take
+\[
+ G(t)=e^{it}+\varepsilon\sum_{j\ge1} N_j^{-2} e^{-iN_jt},
+ \qquad N_j=2^{2^j}.
+\]
+As in \eqref{model} this gives a regular map of every class
+$C^{1,\alpha}$, $\alpha<1$, for small $\varepsilon>0$, and
+$E_N(G)_\infty=O(N^{-2})$. Along $n=N_j$, \eqref{crit:alias}
+gives $W(t,v)=\varepsilon e^{-iv}$. No $u_*+a$ can maximize
+\eqref{crit:formula}. Indeed its first variation in every smooth real
+direction would force
+$\Ima(B_0(t)e^{-i(u_*(t)+a)})=0$ almost everywhere. But
+$\|B_0-e^{-it}\|_\infty=O(\varepsilon)$, and choosing $u_*$ of
+mean zero gives $\|u_*\|_2=O(\varepsilon)$ by the block equation
+and $\|D\|=O(\varepsilon)$. Thus this imaginary part has $L^2$ norm
+at least $1/\sqrt2-O(\varepsilon)$ uniformly in $a$. The limit on an
+extracted subsequence differs from \eqref{exterior}, while
+\eqref{exterior} holds between the blocks, for example along
+$n=\lfloor\sqrt{N_jN_{j+1}}\rfloor$ by \eqref{crit:modes}.
+\end{proof}
+
+\section{Failure of the coefficient criterion at \texorpdfstring{$p=1$}{p=1}}
+\label{sec:packet}
+The restriction $p>1$ in Theorem~\ref{thm:critical} cannot be removed.
+Even uniform decay of the normalized individual coefficients does not
+preclude a contribution from many nearby frequencies together.
+
+\begin{theorem}\label{thm:packet}
+There exists a Weil--Petersson quasicircle of capacity one, of class
+$C^{1,\alpha}$ for every $0<\alpha<1$, such that
+\[
+ E_N(G)_1=O(N^{-2}),\qquad
+ m^2 b_m\to0,\qquad m d_m\to0,
+\]
+but
+\[
+ \F(\Gamma)/8=\liminf M_n(\Gamma)
+      <\limsup M_n(\Gamma)<\infty .
+\]
+\end{theorem}
+\begin{proof}
+We construct frequency blocks that can be detected by angular
+displacements of vanishing circle deficit.
+
+\smallskip
+\noindent\emph{A family of trigonometric polynomials.}
+For an integer $j\ge2$ set
+\[
+ J=j^3,\qquad L=j^2,\qquad n_j=2^{J^2}.
+\]
+With $P_m(t)=m^{-1}|\sum_{a=0}^{m-1}e^{iat}|^2$ the Fej\'er kernel, define
+\[
+ c_k=\cos(2\pi k/L),\qquad
+ V_j(t)=\frac1J\sum_{k=1}^J c_k P_{2^k}(t).
+\]
+We have $\|V_j\|_1\le1$, $\deg V_j<2^J$,
+$\|V_j\|_\infty\le C2^J$, $\|V_j'\|_\infty\le C4^J$, and
+\begin{equation}\label{packet:coefficient}
+        \sup_m|\widehat V_j(m)|\le C L/J=o(1).
+\end{equation}
+Indeed $(1-|m|2^{-k})_+$ is monotone in $k$ with values in $[0,1]$,
+and the partial sums of $c_k$ are $O(L)$.
+
+\smallskip
+\noindent\emph{A phase of small energy.}
+Write $r=d(t,0)$, truncate $\log_2(1/r)$ to $[0,J]$ and call the
+result $x(t)$, taking $x(0)=J$. Put
+\[
+ u_j(t)=\tfrac\pi2(1-\cos(2\pi x(t)/L)).
+\]
+This is an even function taking values in $[0,\pi]$, supported on
+$2^{-J}\le r\le1$, with Lipschitz constant $O(2^J)$. We claim
+\begin{align}
+ &\iint_{\T^2}\frac{|u_j(s)-u_j(t)|^2}{d(s,t)^2}\,\diff\mu(s)\diff\mu(t)
+                             =O(J/L^2)=o(1),\label{packet:energy}\\
+ &\Rea\int_{\T} e^{-iu_j(t)}V_j(t)\,\diff\mu(t)\ge\tfrac12-o(1).
+                                               \label{packet:pairing}
+\end{align}
+For the first formula take coordinates $s,t\in[-\pi,\pi]$ and bound
+$d(s,t)$ below by $||s|-|t||$. On each half put $|t|=2^{-x}$.
+The resulting kernel in the two logarithmic variables is a constant
+times $2^{-|x-y|}/(1-2^{-|x-y|})^2$. The truncated phase as a
+function of $x$ is $O(1/L)$-Lipschitz and vanishes off $[0,J]$.
+Integrating first the squared difference bound
+$C|x-y|^2/L^2$ against the kernel, with at least one variable in
+$[0,J]$, proves \eqref{packet:energy}.
+
+For the second formula, the probability density $P_{2^k}$ satisfies
+$\int|\log_2(2^k r)|P_{2^k}(t)\,\diff\mu(t)\le C$ uniformly in $k$,
+by $P_m\le C\min(m,1/(mr^2))$. On this measure the expected difference
+of $u_j$ from $\frac\pi2(1-c_k)$ is $O(1/L)$. Hence the left side
+of \eqref{packet:pairing} equals
+\[
+  \frac1J\sum_{k=1}^J c_k\sin(\pi c_k/2)+O(1/L)
+  \ \ge\ \frac1J\sum_{k=1}^J c_k^2+O(1/L)
+  =\tfrac12+O(1/L).
+\]
+Here $L$ divides $J$ and $L>2$.
+
+\smallskip
+\noindent\emph{The exterior map.}
+For a small fixed $\varepsilon>0$ let
+\begin{equation}\label{packet:map}
+ G(t)=e^{it}+\varepsilon\sum_{j\ge2}n_j^{-2}e^{-in_j t} V_j(t).
+\end{equation}
+The disjoint blocks lie on strictly negative frequencies. For every
+$\alpha<1$ with $\alpha>0$, the sum of absolute coefficients weighted
+by $|m|^{1+\alpha}$ is finite, since
+$\sum_{j\ge2}2^{j^3}n_j^{\alpha-1}<\infty$. The Laurent extension
+satisfies the same small Lipschitz perturbation estimate as in the
+proof of Theorem~\ref{obstruction}. Thus for sufficiently small
+$\varepsilon$ it is univalent and the normalized boundary map is
+regular of all the stated classes. Keeping all blocks with $2n_j\le N$
+gives $E_N(G)_1=O(N^{-2})$ by the $L^1$ bound. The curve is
+Weil--Petersson by Theorem~\ref{regularity} and Proposition~\ref{lower}.
+Also $m^2 b_m\to0$ by \eqref{packet:coefficient} and $m d_m\to0$
+by the convolution argument above, since the coefficients of $g'-1$
+have $\ell^1$ norm less than one.
+As $\varepsilon\downarrow0$, $\F(\Gamma)=O(\varepsilon^2)$ by
+\eqref{energy}. Indeed $\|K\|\to0$ by the perturbation argument
+about the identity and $\|\log g'\|_{H^{1/2}}=O(\varepsilon)$ by
+the uniform $C^{3/4}$ bound on $(g'-1)/\varepsilon$.
+
+Boundedness of $M_n$ follows from Theorem~\ref{regularity}. For
+$n=\lfloor\sqrt{n_j n_{j+1}}\rfloor$, the cutoff at $M=\lfloor\delta n\rfloor$
+keeps precisely the terms through block $j$. The tail has $L^1$ norm
+$O(n_{j+1}^{-2})$ and its derivative has $L^1$ norm $O(n_{j+1}^{-1})$
+by Bernstein's inequality. Thus \eqref{central} and
+Proposition~\ref{lower} give the claimed lower limit.
+
+\smallskip
+\noindent\emph{The larger subsequential values.}
+Set $n=n_j$, $s_i=2\pi i/n$, $0\le i<n$, and
+$t_i=s_i+u_j(s_i)/n$. These are separated, since
+$\operatorname{Lip}(u_j)=o(n)$. Both distance ratios in the proof
+of Lemma~\ref{crit:compact} tend uniformly to one. Taylor expansion
+there bounds $L_n$ above by a constant times the middle expression
+in \eqref{crit:dft}. For a Lipschitz phase $u$ that expression is at most
+\[
+ C\iint_{\T^2}\frac{|u(s)-u(t)|^2}{d(s,t)^2}\,\diff\mu(s)\diff\mu(t)
+      + C\operatorname{Lip}(u)^2/n .
+\]
+Indeed average over the mesh cells of each distinct pair. Points in the two
+cells have circular distance at most twice the distance between
+the left endpoints, and replacing the
+values at the nodes by values in their cells costs $O(\operatorname{Lip}(u)/n)$
+in the numerator before squaring. The sum of inverse squared grid
+distances is $O(n^3)$. By \eqref{packet:energy} we have $L_n=o(1)$.
+Consequently $\|Y_n\|=o(1)$ by Lemma~\ref{circle}.
+
+At these indices $G-G_M$ consists of block $j$ and later ones.
+Uniformly in $i$,
+\[
+ n^2 r_i=n^2(G-G_M)(t_i)
+       =\varepsilon e^{-iu_j(s_i)} V_j(s_i)+o(1).
+\]
+The change in the argument of $V_j$ costs $O(4^J/n)$. After
+rescaling, the later blocks contribute at most
+\[
+ C n^2\sum_{l>j}2^{l^3}n_l^{-2}=o(1).
+\]
+The grid average of $|V_j(s_i)|$ is at most one, since the Fej\'er
+kernels here have degree less than $n$ and grid average one. This
+gives
+\[
+  \sum_i|r_i|=O(n^{-1}),\qquad n^2\sum_i|r_i|^2=O(2^J/n)=o(1).
+\]
+We can now use Lemma~\ref{crit:force} to obtain
+\[
+  \mathcal M_n(\mathbf t)=
+  \varepsilon\Rea\frac1n\sum_i
+           B_0(s_i)e^{-iu_j(s_i)}V_j(s_i)+o(1).
+\]
+In this average we may replace $B_0(s_i)$ by $B_0(0)$ with $o(1)$
+error. Indeed for any fixed $\eta>0$ one has
+$\sup_{d(t,0)\ge\eta}|V_j(t)|=O_\eta(1/J)$ by the kernel bound,
+while $B_0$ is continuous at zero. Also $B_0(0)=1+O(\varepsilon)$.
+The grid average of $e^{-iu_j}V_j$ differs from its integral by
+$O(4^J/n)$ by the Lipschitz bound. By \eqref{packet:pairing} this gives
+\[
+      \limsup M_n\ \ge\ \varepsilon/2-C\varepsilon^2 .
+\]
+For sufficiently small fixed $\varepsilon$ this exceeds
+$\F(\Gamma)/8$, as asserted.
+\end{proof}
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{AIM}
+K. Astala, T. Iwaniec and G. Martin,
+\emph{Elliptic Partial Differential Equations and Quasiconformal Mappings in the Plane},
+Princeton University Press, 2009.
+
+\bibitem{CK}
+H.~Cohn and A.~Kumar,
+\emph{Universally optimal distribution of points on spheres},
+J. Amer. Math. Soc. \textbf{20} (2007), 99--148.
+\href{https://arxiv.org/abs/math/0607446}{arXiv:math/0607446}.
+\bibitem{JV}
+K.~Johansson and F.~Viklund,
+\emph{Coulomb gas and the Grunsky operator on a Jordan domain with corners},
+Invent. Math. \textbf{245} (2026), 631--704.
+\href{https://doi.org/10.1007/s00222-026-01417-5}{doi:10.1007/s00222-026-01417-5}.
+Numbering in this note refers to
+\href{https://arxiv.org/abs/2309.00308v2}{arXiv:2309.00308v2}.
+\bibitem{PomBoundary}
+Ch.~Pommerenke, \emph{Boundary Behaviour of Conformal Maps},
+Grundlehren der mathematischen Wissenschaften \textbf{299},
+Springer, Berlin, 1992.
+\bibitem{Pom64}
+Ch.~Pommerenke, \emph{\"Uber die Faberschen Polynome schlichter Funktionen},
+Math. Z. \textbf{85} (1964), 197--208.
+\href{https://gdz.p.sub.uni-goettingen.de/download/pdf/PPN266833020_0085/LOG_0028.pdf}{G\"ottingen State and University Library, digitized copy}.
+\bibitem{Pom0}
+Ch.~Pommerenke, \emph{Konforme Abbildung und Fekete-Punkte},
+Math. Z. \textbf{89} (1965), 422--438.
+\href{https://doi.org/10.1007/BF01112271}{doi:10.1007/BF01112271}.
+\bibitem{Pom1}
+Ch.~Pommerenke, \emph{\"Uber die Verteilung der Fekete-Punkte},
+Math. Ann. \textbf{168} (1967), 111--127.
+\href{https://doi.org/10.1007/BF01361547}{doi:10.1007/BF01361547}.
+\bibitem{Pom2}
+Ch.~Pommerenke, \emph{\"Uber die Verteilung der Fekete-Punkte II},
+Math. Ann. \textbf{179} (1969), 212--218.
+\href{https://doi.org/10.1007/BF01358488}{doi:10.1007/BF01358488}.
+\end{thebibliography}
+\endgroup
+
+\end{document}
